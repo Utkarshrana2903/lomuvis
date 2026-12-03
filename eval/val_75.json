@@ -1,0 +1,527 @@
+[
+  {
+    "query": "A close-up shot of a MatePad Pro 12.6 2021 Edition tablet",
+    "video_id": "tech_05",
+    "start_sec": 97.5,
+    "end_sec": 107.5,
+    "category": "visual"
+  },
+  {
+    "query": "Close up of hands holding embroidery floss skein",
+    "video_id": "diy_01",
+    "start_sec": 54.0,
+    "end_sec": 64.0,
+    "category": "visual"
+  },
+  {
+    "query": "Person cutting folded white paper with scissors on blue background",
+    "video_id": "diy_08",
+    "start_sec": 140.0,
+    "end_sec": 150.0,
+    "category": "visual"
+  },
+  {
+    "query": "A person holding a pink floral fabric bowl cover",
+    "video_id": "diy_09",
+    "start_sec": 0.0,
+    "end_sec": 9.6,
+    "category": "visual"
+  },
+  {
+    "query": "A crying woman standing in a crowd of people",
+    "video_id": "trailer_09",
+    "start_sec": 121.8,
+    "end_sec": 131.8,
+    "category": "visual"
+  },
+  {
+    "query": "A cartoon sabertooth tiger talking to a small furry animal",
+    "video_id": "trailer_03",
+    "start_sec": 10.9,
+    "end_sec": 20.9,
+    "category": "visual"
+  },
+  {
+    "query": "A close-up shows hands tying a white string",
+    "video_id": "diy_04",
+    "start_sec": 18.3,
+    "end_sec": 28.3,
+    "category": "visual"
+  },
+  {
+    "query": "Terminal shortcut to home command on screen",
+    "video_id": "code_01",
+    "start_sec": 107.6,
+    "end_sec": 117.6,
+    "category": "visual"
+  },
+  {
+    "query": "A backpack with a one way sign on it",
+    "video_id": "trailer_06",
+    "start_sec": 113.3,
+    "end_sec": 123.3,
+    "category": "visual"
+  },
+  {
+    "query": "aliexpress store page for xiaomi lofree wireless mouse",
+    "video_id": "tech_01",
+    "start_sec": 20.7,
+    "end_sec": 30.7,
+    "category": "visual"
+  },
+  {
+    "query": "Close-up of a smartwatch displaying a health menu",
+    "video_id": "tech_03",
+    "start_sec": 83.4,
+    "end_sec": 93.4,
+    "category": "visual"
+  },
+  {
+    "query": "A boy standing in a laboratory filled with scientific equipment",
+    "video_id": "trailer_05",
+    "start_sec": 60.2,
+    "end_sec": 70.2,
+    "category": "visual"
+  },
+  {
+    "query": "Captain America holding a briefcase near a time machine",
+    "video_id": "trailer_01",
+    "start_sec": 50.9,
+    "end_sec": 60.9,
+    "category": "visual"
+  },
+  {
+    "query": "Three identical women in red dresses with shopping bags standing on the street",
+    "video_id": "tech_08",
+    "start_sec": 3.2,
+    "end_sec": 13.2,
+    "category": "visual"
+  },
+  {
+    "query": "The Logistics of D-Day title card",
+    "video_id": "sci_08",
+    "start_sec": 192.7,
+    "end_sec": 202.7,
+    "category": "visual"
+  },
+  {
+    "query": "A dusty dark cavern with large stone pillars",
+    "video_id": "trailer_02",
+    "start_sec": 111.1,
+    "end_sec": 121.1,
+    "category": "visual"
+  },
+  {
+    "query": "fireship io logo animation screen with flame icon",
+    "video_id": "code_08",
+    "start_sec": 91.3,
+    "end_sec": 101.3,
+    "category": "visual"
+  },
+  {
+    "query": "Handwritten text \"Stacked Column\" with a diagram on a whiteboard",
+    "video_id": "sci_04",
+    "start_sec": 98.6,
+    "end_sec": 108.6,
+    "category": "visual"
+  },
+  {
+    "query": "Fireship YouTube poll about Java programming language opinions",
+    "video_id": "code_04",
+    "start_sec": 130.5,
+    "end_sec": 140.5,
+    "category": "visual"
+  },
+  {
+    "query": "Close-up shot of Raspberry Pi 4 Model B board",
+    "video_id": "code_07",
+    "start_sec": 55.8,
+    "end_sec": 65.8,
+    "category": "visual"
+  },
+  {
+    "query": "Man talking next to an air fryer product display",
+    "video_id": "tech_02",
+    "start_sec": 0.0,
+    "end_sec": 10.0,
+    "category": "visual"
+  },
+  {
+    "query": "paper flower wall hanging craft tutorial",
+    "video_id": "diy_10",
+    "start_sec": 135.7,
+    "end_sec": 145.7,
+    "category": "visual"
+  },
+  {
+    "query": "A digital graphic featuring Python logo and Django text",
+    "video_id": "code_06",
+    "start_sec": 25.6,
+    "end_sec": 35.5,
+    "category": "visual"
+  },
+  {
+    "query": "Whiteboard animation showing stick figures, wind turbine, and a wall",
+    "video_id": "sci_05",
+    "start_sec": 50.0,
+    "end_sec": 60.0,
+    "category": "visual"
+  },
+  {
+    "query": "Mark Ruffalo wearing glasses in front of a whiteboard",
+    "video_id": "trailer_07",
+    "start_sec": 31.0,
+    "end_sec": 41.0,
+    "category": "visual"
+  },
+  {
+    "query": "tutorial on creating temperature range bar charts in spreadsheet software",
+    "video_id": "sci_04",
+    "start_sec": 34.9,
+    "end_sec": 54.7,
+    "category": "audio"
+  },
+  {
+    "query": "guide to identifying the main components on a Raspberry Pi motherboard",
+    "video_id": "code_07",
+    "start_sec": 33.3,
+    "end_sec": 52.8,
+    "category": "audio"
+  },
+  {
+    "query": "anime character calling upon their magical power and strength",
+    "video_id": "trailer_05",
+    "start_sec": 86.1,
+    "end_sec": 91.2,
+    "category": "audio"
+  },
+  {
+    "query": "Botroka 16 offline versus online pricing and general advantages",
+    "video_id": "tech_07",
+    "start_sec": 121.6,
+    "end_sec": 137.0,
+    "category": "audio"
+  },
+  {
+    "query": "how to start coding in python and define variables",
+    "video_id": "code_06",
+    "start_sec": 54.2,
+    "end_sec": 73.7,
+    "category": "audio"
+  },
+  {
+    "query": "Bill Gates book on stopping climate change and grid storage",
+    "video_id": "sci_05",
+    "start_sec": 187.4,
+    "end_sec": 203.1,
+    "category": "audio"
+  },
+  {
+    "query": "Sad ruler apologizes to his supreme leader and asks for guidance",
+    "video_id": "trailer_02",
+    "start_sec": 91.5,
+    "end_sec": 107.3,
+    "category": "audio"
+  },
+  {
+    "query": "Movie quote expressing disappointment in someone's constant actions",
+    "video_id": "trailer_10",
+    "start_sec": 91.4,
+    "end_sec": 99.6,
+    "category": "audio"
+  },
+  {
+    "query": "explanation of the proc virtual directory in linux",
+    "video_id": "code_01",
+    "start_sec": 145.1,
+    "end_sec": 163.6,
+    "category": "audio"
+  },
+  {
+    "query": "how virtual machines package apps for different systems",
+    "video_id": "code_02",
+    "start_sec": 10.9,
+    "end_sec": 26.7,
+    "category": "audio"
+  },
+  {
+    "query": "review of phone custom notification light settings and narrow bezels",
+    "video_id": "tech_06",
+    "start_sec": 64.2,
+    "end_sec": 83.7,
+    "category": "audio"
+  },
+  {
+    "query": "why recursive functions with double calls are problematic",
+    "video_id": "code_08",
+    "start_sec": 57.1,
+    "end_sec": 74.6,
+    "category": "audio"
+  },
+  {
+    "query": "tutorial on using quantifiers and escape characters in regular expressions",
+    "video_id": "code_09",
+    "start_sec": 81.3,
+    "end_sec": 99.1,
+    "category": "audio"
+  },
+  {
+    "query": "Brilliant org math and science interactive learning website overview",
+    "video_id": "sci_06",
+    "start_sec": 176.6,
+    "end_sec": 193.6,
+    "category": "audio"
+  },
+  {
+    "query": "video about political power shifting away from the capital city",
+    "video_id": "trailer_08",
+    "start_sec": 25.2,
+    "end_sec": 41.2,
+    "category": "audio"
+  },
+  {
+    "query": "Comedy bit about losing time and length of songs",
+    "video_id": "trailer_10",
+    "start_sec": 26.9,
+    "end_sec": 46.8,
+    "category": "audio"
+  },
+  {
+    "query": "how to build and configure a docker image file",
+    "video_id": "code_02",
+    "start_sec": 77.2,
+    "end_sec": 94.6,
+    "category": "audio"
+  },
+  {
+    "query": "how to explain Earth days to alien visitors physics concept",
+    "video_id": "sci_09",
+    "start_sec": 1.2,
+    "end_sec": 20.3,
+    "category": "audio"
+  },
+  {
+    "query": "rearranging the periodic table by moving helium next to hydrogen",
+    "video_id": "sci_03",
+    "start_sec": 44.7,
+    "end_sec": 61.0,
+    "category": "audio"
+  },
+  {
+    "query": "how to thread elastic through a fabric casing using a pin",
+    "video_id": "diy_09",
+    "start_sec": 106.3,
+    "end_sec": 125.9,
+    "category": "audio"
+  },
+  {
+    "query": "angry man yelling at his friend for having no backup plan",
+    "video_id": "trailer_03",
+    "start_sec": 64.2,
+    "end_sec": 83.4,
+    "category": "audio"
+  },
+  {
+    "query": "review highlighting the curved screen and bezels of a smartwatch",
+    "video_id": "tech_03",
+    "start_sec": 115.5,
+    "end_sec": 133.2,
+    "category": "audio"
+  },
+  {
+    "query": "Why old wavy glass windows look clear from inside",
+    "video_id": "sci_01",
+    "start_sec": 10.4,
+    "end_sec": 29.9,
+    "category": "audio"
+  },
+  {
+    "query": "how NASA uses solar eclipses for space science education",
+    "video_id": "sci_07",
+    "start_sec": 113.5,
+    "end_sec": 130.7,
+    "category": "audio"
+  },
+  {
+    "query": "character urges team to reenter the game to save everything",
+    "video_id": "trailer_04",
+    "start_sec": 98.8,
+    "end_sec": 117.0,
+    "category": "audio"
+  },
+  {
+    "query": "how to identify the lengthwise grain on fabric for sewing projects",
+    "video_id": "diy_07",
+    "start_sec": 14.1,
+    "end_sec": 33.3,
+    "category": "cross_modal"
+  },
+  {
+    "query": "OnePlus 16 unboxing showing the back panel color and camera module design",
+    "video_id": "tech_06",
+    "start_sec": 21.6,
+    "end_sec": 38.5,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Reviewing Huawei tablet remote PC control feature in video",
+    "video_id": "tech_05",
+    "start_sec": 109.7,
+    "end_sec": 130.7,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Macaulay Culkin comparison in a video about Java programming history",
+    "video_id": "code_04",
+    "start_sec": 0.0,
+    "end_sec": 18.2,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Token based authentication server scaling challenges explanation illustration",
+    "video_id": "code_10",
+    "start_sec": 52.1,
+    "end_sec": 71.7,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Xiaomi smartphone camera sensor and aperture comparison video",
+    "video_id": "tech_08",
+    "start_sec": 138.2,
+    "end_sec": 154.5,
+    "category": "cross_modal"
+  },
+  {
+    "query": "animated video clip advertising math and science learning platform Brilliant",
+    "video_id": "sci_03",
+    "start_sec": 175.1,
+    "end_sec": 187.1,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Linux directory structure showing binary and system binary folders with terminal",
+    "video_id": "code_01",
+    "start_sec": 17.6,
+    "end_sec": 37.5,
+    "category": "cross_modal"
+  },
+  {
+    "query": "how to sew elastic ends together for a fabric scrunchie",
+    "video_id": "diy_09",
+    "start_sec": 116.9,
+    "end_sec": 130.8,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Woman covered in blood laughing crazily while expressing deep affection",
+    "video_id": "trailer_06",
+    "start_sec": 95.5,
+    "end_sec": 111.0,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Building a Flutter mobile application inside a code editor interface",
+    "video_id": "code_03",
+    "start_sec": 9.6,
+    "end_sec": 30.0,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Cinematic shot of flying sci-fi warships discussing a rebellion strategy against the emperor",
+    "video_id": "trailer_02",
+    "start_sec": 41.0,
+    "end_sec": 58.8,
+    "category": "cross_modal"
+  },
+  {
+    "query": "hand drawing the sun with a yellow colored pencil",
+    "video_id": "sci_07",
+    "start_sec": 23.2,
+    "end_sec": 40.4,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Police officers with guns in office chasing heist crew members",
+    "video_id": "trailer_10",
+    "start_sec": 67.3,
+    "end_sec": 71.2,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Hand-drawn diagram showing light refraction through a wavy window",
+    "video_id": "sci_01",
+    "start_sec": 136.6,
+    "end_sec": 154.2,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Man in spacesuit talking about saving the world in Marvel movie",
+    "video_id": "trailer_01",
+    "start_sec": 43.9,
+    "end_sec": 60.9,
+    "category": "cross_modal"
+  },
+  {
+    "query": "A blonde woman pleads to hide children during a resistance",
+    "video_id": "trailer_09",
+    "start_sec": 84.2,
+    "end_sec": 103.8,
+    "category": "cross_modal"
+  },
+  {
+    "query": "hand drawn diagram illustrating Betz limit wind turbine efficiency formula",
+    "video_id": "sci_10",
+    "start_sec": 66.9,
+    "end_sec": 90.0,
+    "category": "cross_modal"
+  },
+  {
+    "query": "AliExpress online shopping website homepage displaying various products and categories",
+    "video_id": "tech_01",
+    "start_sec": 0.0,
+    "end_sec": 19.4,
+    "category": "cross_modal"
+  },
+  {
+    "query": "crafting a pink paper wallet with cute drawings step by step",
+    "video_id": "diy_02",
+    "start_sec": 103.6,
+    "end_sec": 115.6,
+    "category": "cross_modal"
+  },
+  {
+    "query": "The herd runs through a jungle and discusses a difficult journey",
+    "video_id": "trailer_03",
+    "start_sec": 38.9,
+    "end_sec": 52.4,
+    "category": "cross_modal"
+  },
+  {
+    "query": "how to make stacked column charts start from negative values",
+    "video_id": "sci_04",
+    "start_sec": 104.6,
+    "end_sec": 121.4,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Turning on a black smartwatch with a curved display screen",
+    "video_id": "tech_03",
+    "start_sec": 46.2,
+    "end_sec": 61.1,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Crash from Ice Age laughing while falling through clouds discussing teamwork",
+    "video_id": "trailer_03",
+    "start_sec": 81.1,
+    "end_sec": 96.5,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Interactive physics puzzle simulation of billiard ball trajectories on brilliant.org",
+    "video_id": "sci_06",
+    "start_sec": 173.1,
+    "end_sec": 193.6,
+    "category": "cross_modal"
+  }
+]

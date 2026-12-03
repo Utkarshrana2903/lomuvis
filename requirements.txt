@@ -1,0 +1,14 @@
+torch
+torchvision
+scenedetect
+opencv-python
+faster-whisper
+transformers
+sentence-transformers
+qdrant-client
+fastapi
+uvicorn
+pillow
+tqdm
+rank-bm25
+google-genai

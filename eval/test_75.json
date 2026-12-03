@@ -1,0 +1,527 @@
+[
+  {
+    "query": "Code snippet showing a Flutter build function with a FlatButton component",
+    "video_id": "code_03",
+    "start_sec": 103.0,
+    "end_sec": 113.0,
+    "category": "visual"
+  },
+  {
+    "query": "Hands folding a yellow paper star origami",
+    "video_id": "diy_06",
+    "start_sec": 5.3,
+    "end_sec": 15.3,
+    "category": "visual"
+  },
+  {
+    "query": "Regular expression explicit counts tutorial slide",
+    "video_id": "code_09",
+    "start_sec": 88.7,
+    "end_sec": 98.7,
+    "category": "visual"
+  },
+  {
+    "query": "A video frame showing the word \"Pros\" with a blurred background",
+    "video_id": "tech_07",
+    "start_sec": 128.2,
+    "end_sec": 138.2,
+    "category": "visual"
+  },
+  {
+    "query": "A person holding a garlic plush toy",
+    "video_id": "sci_01",
+    "start_sec": 181.9,
+    "end_sec": 191.9,
+    "category": "visual"
+  },
+  {
+    "query": "Hand-drawn phase diagram on a whiteboard with axes labeled P and T",
+    "video_id": "sci_02",
+    "start_sec": 119.0,
+    "end_sec": 129.0,
+    "category": "visual"
+  },
+  {
+    "query": "a man with sunglasses near a digital timer",
+    "video_id": "trailer_10",
+    "start_sec": 62.3,
+    "end_sec": 72.3,
+    "category": "visual"
+  },
+  {
+    "query": "Handmade paper cup crafts with cute faces",
+    "video_id": "diy_03",
+    "start_sec": 130.9,
+    "end_sec": 140.9,
+    "category": "visual"
+  },
+  {
+    "query": "A woman with red hair in a jungle",
+    "video_id": "trailer_04",
+    "start_sec": 124.4,
+    "end_sec": 134.4,
+    "category": "visual"
+  },
+  {
+    "query": "A person is holding and showing a phone in a video labeled OnePlus 16 Unboxing",
+    "video_id": "tech_06",
+    "start_sec": 91.3,
+    "end_sec": 101.3,
+    "category": "visual"
+  },
+  {
+    "query": "Hands covering a jar with cheesecloth and string",
+    "video_id": "diy_05",
+    "start_sec": 69.0,
+    "end_sec": 79.0,
+    "category": "visual"
+  },
+  {
+    "query": "Peacekeepers standing in front of Capitol Main Station",
+    "video_id": "trailer_08",
+    "start_sec": 57.9,
+    "end_sec": 67.9,
+    "category": "visual"
+  },
+  {
+    "query": "a person cutting fabric with a ruler",
+    "video_id": "diy_07",
+    "start_sec": 5.2,
+    "end_sec": 15.2,
+    "category": "visual"
+  },
+  {
+    "query": "Hands rolling up a periodic table paper model",
+    "video_id": "sci_03",
+    "start_sec": 108.7,
+    "end_sec": 118.7,
+    "category": "visual"
+  },
+  {
+    "query": "Hand-drawn diagram of a solar eclipse and moon orbit",
+    "video_id": "sci_07",
+    "start_sec": 2.8,
+    "end_sec": 12.8,
+    "category": "visual"
+  },
+  {
+    "query": "man sitting on couch holding phone with text overlay",
+    "video_id": "tech_04",
+    "start_sec": 43.5,
+    "end_sec": 53.5,
+    "category": "visual"
+  },
+  {
+    "query": "docker build command tutorial graphic with annotations",
+    "video_id": "code_02",
+    "start_sec": 89.8,
+    "end_sec": 99.8,
+    "category": "visual"
+  },
+  {
+    "query": "Hand-drawn sketch illustration explaining Betz's law with wind turbines",
+    "video_id": "sci_10",
+    "start_sec": 120.0,
+    "end_sec": 130.0,
+    "category": "visual"
+  },
+  {
+    "query": "Hand-drawn stick figure illustration of Earth with space equation",
+    "video_id": "sci_09",
+    "start_sec": 136.8,
+    "end_sec": 146.8,
+    "category": "visual"
+  },
+  {
+    "query": "Two spaceships connected by a string in space",
+    "video_id": "sci_06",
+    "start_sec": 60.0,
+    "end_sec": 70.0,
+    "category": "visual"
+  },
+  {
+    "query": "An Acer laptop with a blue screen",
+    "video_id": "tech_10",
+    "start_sec": 110.0,
+    "end_sec": 120.0,
+    "category": "visual"
+  },
+  {
+    "query": "Slide titled 2. Server creates a JWT JSON Web Token",
+    "video_id": "code_10",
+    "start_sec": 69.7,
+    "end_sec": 79.7,
+    "category": "visual"
+  },
+  {
+    "query": "npm install is-odd command code block on screen",
+    "video_id": "code_05",
+    "start_sec": 119.5,
+    "end_sec": 129.5,
+    "category": "visual"
+  },
+  {
+    "query": "Close-up of hands folding pink paper into a pocket shape",
+    "video_id": "diy_02",
+    "start_sec": 56.5,
+    "end_sec": 66.5,
+    "category": "visual"
+  },
+  {
+    "query": "Website interface showcasing the Fluently language learning app",
+    "video_id": "tech_09",
+    "start_sec": 0.0,
+    "end_sec": 10.0,
+    "category": "visual"
+  },
+  {
+    "query": "movie scene where a character talks to an absent friend",
+    "video_id": "trailer_07",
+    "start_sec": 123.2,
+    "end_sec": 142.5,
+    "category": "audio"
+  },
+  {
+    "query": "CuriosityStream sponsorship segment mentioning the streaming platform Nebula and MinuteBody",
+    "video_id": "sci_08",
+    "start_sec": 156.6,
+    "end_sec": 173.1,
+    "category": "audio"
+  },
+  {
+    "query": "app that joins live zoom meetings to analyze your conversation skills",
+    "video_id": "tech_09",
+    "start_sec": 32.7,
+    "end_sec": 51.0,
+    "category": "audio"
+  },
+  {
+    "query": "explaining risks of session hijacking in horizontal cloud scaling",
+    "video_id": "code_10",
+    "start_sec": 41.3,
+    "end_sec": 60.0,
+    "category": "audio"
+  },
+  {
+    "query": "how to find beginner friendly sewing project tutorials online",
+    "video_id": "diy_01",
+    "start_sec": 151.4,
+    "end_sec": 159.8,
+    "category": "audio"
+  },
+  {
+    "query": "How to trim an oversized sheet of paper to size",
+    "video_id": "diy_02",
+    "start_sec": 93.6,
+    "end_sec": 109.5,
+    "category": "audio"
+  },
+  {
+    "query": "Huawei MatePad Pro 2020 review and productivity features discussion",
+    "video_id": "tech_05",
+    "start_sec": 126.2,
+    "end_sec": 145.3,
+    "category": "audio"
+  },
+  {
+    "query": "review highlighting trackpad multi finger gesture controls and feel",
+    "video_id": "tech_10",
+    "start_sec": 84.5,
+    "end_sec": 93.8,
+    "category": "audio"
+  },
+  {
+    "query": "Xiaomi 17 Ultra camera zoom and night photography review",
+    "video_id": "tech_04",
+    "start_sec": 133.3,
+    "end_sec": 146.8,
+    "category": "audio"
+  },
+  {
+    "query": "Movie scene where a follower begs a ruler for protection",
+    "video_id": "trailer_02",
+    "start_sec": 100.8,
+    "end_sec": 119.5,
+    "category": "audio"
+  },
+  {
+    "query": "Character expresses deep romantic affection and questions sudden new relationship",
+    "video_id": "trailer_06",
+    "start_sec": 46.3,
+    "end_sec": 65.0,
+    "category": "audio"
+  },
+  {
+    "query": "Which smartphone brands offer the best ecosystem and reliability?",
+    "video_id": "tech_08",
+    "start_sec": 20.9,
+    "end_sec": 37.3,
+    "category": "audio"
+  },
+  {
+    "query": "Comparing the screen shapes and front cameras of two tablets",
+    "video_id": "tech_05",
+    "start_sec": 34.6,
+    "end_sec": 48.7,
+    "category": "audio"
+  },
+  {
+    "query": "Peter Parker talking to himself about losing control and college applications",
+    "video_id": "trailer_07",
+    "start_sec": 2.9,
+    "end_sec": 22.2,
+    "category": "audio"
+  },
+  {
+    "query": "how to set up java development environment for beginners",
+    "video_id": "code_04",
+    "start_sec": 72.9,
+    "end_sec": 86.7,
+    "category": "audio"
+  },
+  {
+    "query": "Solara air fryer baking tray non toxic coating review",
+    "video_id": "tech_02",
+    "start_sec": 102.2,
+    "end_sec": 122.1,
+    "category": "audio"
+  },
+  {
+    "query": "comedic roast of javascript and its weird ecosystem",
+    "video_id": "code_05",
+    "start_sec": 56.3,
+    "end_sec": 74.8,
+    "category": "audio"
+  },
+  {
+    "query": "extra details about windmill engineering on nebula bonus video",
+    "video_id": "sci_10",
+    "start_sec": 127.7,
+    "end_sec": 146.7,
+    "category": "audio"
+  },
+  {
+    "query": "music video for song with lyrics about losing control driving",
+    "video_id": "diy_03",
+    "start_sec": 109.4,
+    "end_sec": 122.9,
+    "category": "audio"
+  },
+  {
+    "query": "unboxing and first impressions of a uniquely designed computer mouse",
+    "video_id": "tech_01",
+    "start_sec": 46.9,
+    "end_sec": 64.0,
+    "category": "audio"
+  },
+  {
+    "query": "how to center a button on the screen in Flutter",
+    "video_id": "code_03",
+    "start_sec": 81.4,
+    "end_sec": 97.5,
+    "category": "audio"
+  },
+  {
+    "query": "Phase diagram showing water freezing into ice under high pressure",
+    "video_id": "sci_02",
+    "start_sec": 110.6,
+    "end_sec": 129.3,
+    "category": "audio"
+  },
+  {
+    "query": "movie quote where someone demands to return things they borrowed",
+    "video_id": "trailer_01",
+    "start_sec": 95.1,
+    "end_sec": 114.5,
+    "category": "audio"
+  },
+  {
+    "query": "Movie scene where a desperate parent begs strangers to hide children",
+    "video_id": "trailer_09",
+    "start_sec": 84.2,
+    "end_sec": 103.8,
+    "category": "audio"
+  },
+  {
+    "query": "how to sew around fabric edges leaving an opening",
+    "video_id": "diy_07",
+    "start_sec": 26.0,
+    "end_sec": 42.3,
+    "category": "audio"
+  },
+  {
+    "query": "A light green ergonomic computer mouse with side scroll wheel charging",
+    "video_id": "tech_01",
+    "start_sec": 93.5,
+    "end_sec": 113.3,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Smartwatch settings menu display options and features overview video",
+    "video_id": "tech_03",
+    "start_sec": 101.0,
+    "end_sec": 115.5,
+    "category": "cross_modal"
+  },
+  {
+    "query": "interactive regular expression testing tool shown in a tutorial",
+    "video_id": "code_09",
+    "start_sec": 119.2,
+    "end_sec": 137.6,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Raspberry Pi 4 board highlighting the GPIO pin header connections",
+    "video_id": "code_07",
+    "start_sec": 42.6,
+    "end_sec": 61.9,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Whiteboard diagram comparing modern windmill size, blade count, and shapes",
+    "video_id": "sci_05",
+    "start_sec": 11.4,
+    "end_sec": 30.0,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Reviewer discussing features and pricing of the Solara 12L air fryer oven",
+    "video_id": "tech_02",
+    "start_sec": 146.6,
+    "end_sec": 166.5,
+    "category": "cross_modal"
+  },
+  {
+    "query": "setting environment variables in a dockerfile tutorial",
+    "video_id": "code_02",
+    "start_sec": 77.2,
+    "end_sec": 94.6,
+    "category": "cross_modal"
+  },
+  {
+    "query": "how to fold and tie a loop in embroidery floss",
+    "video_id": "diy_01",
+    "start_sec": 14.1,
+    "end_sec": 34.1,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Winged horse flying through clouds while discussing world creation origins",
+    "video_id": "trailer_05",
+    "start_sec": 105.4,
+    "end_sec": 122.9,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Fluentally website showing AI speaking coach pricing plans and cost savings",
+    "video_id": "tech_09",
+    "start_sec": 105.5,
+    "end_sec": 125.6,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Man holding smartphone showing bluetooth settings while wearing headphones",
+    "video_id": "tech_07",
+    "start_sec": 65.2,
+    "end_sec": 83.2,
+    "category": "cross_modal"
+  },
+  {
+    "query": "A person facing security guards while discussing an alternative choice",
+    "video_id": "trailer_08",
+    "start_sec": 120.9,
+    "end_sec": 125.7,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Video explaining tree data structures and recursive traversal algorithms using code",
+    "video_id": "code_08",
+    "start_sec": 74.6,
+    "end_sec": 92.9,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Dwayne Johnson running away in the snow while questioning others' stamina",
+    "video_id": "trailer_04",
+    "start_sec": 58.8,
+    "end_sec": 72.3,
+    "category": "cross_modal"
+  },
+  {
+    "query": "npm command to install the is-odd JavaScript package",
+    "video_id": "code_05",
+    "start_sec": 109.8,
+    "end_sec": 128.5,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Acer Aspire V3 571G laptop review while spinning on a platform",
+    "video_id": "tech_10",
+    "start_sec": 1.4,
+    "end_sec": 20.0,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Effect of high pressure on ice water mixture phase diagram",
+    "video_id": "sci_02",
+    "start_sec": 99.2,
+    "end_sec": 118.2,
+    "category": "cross_modal"
+  },
+  {
+    "query": "DIY paper craft tutorial showing how to cut paper bags",
+    "video_id": "diy_03",
+    "start_sec": 109.4,
+    "end_sec": 122.9,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Jon Bernthal crying while talking about lost loved ones",
+    "video_id": "trailer_07",
+    "start_sec": 103.5,
+    "end_sec": 122.1,
+    "category": "cross_modal"
+  },
+  {
+    "query": "simulation of earth orbit around the sun and planetary rotation",
+    "video_id": "sci_09",
+    "start_sec": 150.3,
+    "end_sec": 169.4,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Raspberry Pi circuit board bottom showing the microSD card slot",
+    "video_id": "code_07",
+    "start_sec": 66.6,
+    "end_sec": 85.8,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Man explaining how camera sensors capture light sitting on a couch",
+    "video_id": "tech_04",
+    "start_sec": 12.2,
+    "end_sec": 31.5,
+    "category": "cross_modal"
+  },
+  {
+    "query": "employee talking about coworkers romantic relationship in a music store",
+    "video_id": "trailer_06",
+    "start_sec": 60.3,
+    "end_sec": 77.2,
+    "category": "cross_modal"
+  },
+  {
+    "query": "Python programming code example showing a function with eggs and spam variables",
+    "video_id": "code_06",
+    "start_sec": 20.0,
+    "end_sec": 38.9,
+    "category": "cross_modal"
+  },
+  {
+    "query": "CuriosityStream and Nebula subscription bundle features and educational video creators",
+    "video_id": "sci_08",
+    "start_sec": 168.0,
+    "end_sec": 185.4,
+    "category": "cross_modal"
+  }
+]

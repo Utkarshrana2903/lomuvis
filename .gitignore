@@ -1,0 +1,20 @@
+# Virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local video assets & generated indexes (too large for Git)
+data/videos/*
+data/keyframes/*
+data/qdrant_db/*
+!data/videos/.gitkeep
+!data/keyframes/.gitkeep
+!data/qdrant_db/.gitkeep
+
+# Secrets & OS/IDE files
+.env
+.vscode/
+.DS_Store
+Thumbs.db

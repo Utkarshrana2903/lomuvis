@@ -1,0 +1,65 @@
+[
+  {
+    "query": "iron man helmet floating in space",
+    "video_id": "test_clip",
+    "start_sec": 8.0,
+    "end_sec": 18.0,
+    "category": "visual"
+  },
+  {
+    "query": "hawkeye with a sword in the rain",
+    "video_id": "test_clip",
+    "start_sec": 40.0,
+    "end_sec": 102.0,
+    "category": "visual"
+  },
+  {
+    "query": "captain marvel facing thor",
+    "video_id": "test_clip",
+    "start_sec": 130.0,
+    "end_sec": 140.0,
+    "category": "visual"
+  },
+  {
+    "query": "all we can do is our best",
+    "video_id": "test_clip",
+    "start_sec": 28.0,
+    "end_sec": 38.0,
+    "category": "audio"
+  },
+  {
+    "query": "owe this to everyone who is not in this room",
+    "video_id": "test_clip",
+    "start_sec": 74.0,
+    "end_sec": 86.0,
+    "category": "audio"
+  },
+  {
+    "query": "whatever it takes",
+    "video_id": "test_clip",
+    "start_sec": 88.0,
+    "end_sec": 120.0,
+    "category": "cross_modal"
+  },
+  {
+    "query": "v is on left of w",
+    "video_id": "cross_product",
+    "start_sec": 60.0,
+    "end_sec": 90.0,
+    "category": "audio"
+  },
+  {
+    "query": "grilling the steak",
+    "video_id": "how_to_cook",
+    "start_sec": 120.0,
+    "end_sec": 150.0,
+    "category": "visual"
+  },
+  {
+    "query": "redmagic",
+    "video_id": "tech_review",
+    "start_sec": 30.0,
+    "end_sec": 50.0,
+    "category": "visual"
+  }
+]

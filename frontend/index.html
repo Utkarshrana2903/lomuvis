@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Ctrl+F — Multimodal Video Search</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #111520;
+      --surface-2: #171c2b;
+      --surface-hover: #1d2437;
+      --border: #232b3e;
+      --border-strong: #33415e;
+      --text: #eef2f8;
+      --muted: #8b97b1;
+      --accent: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.25);
+      --visual: #10b981;
+      --audio: #f59e0b;
+      --fused: #818cf8;
+      --cyan: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top center, #13192b 0%, var(--bg) 48%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Sticky Top Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 11, 16, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .stack-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stack-pill {
+      font-size: 0.72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 22px 24px 48px;
+    }
+
+    /* Search Controls */
+    .search-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .input-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 64px 12px 42px;
+      font-size: 0.96rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .kbd-hint {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    .mode-group {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mode-btn:hover {
+      color: var(--text);
+    }
+
+    .mode-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    .select-control {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .select-control:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .search-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter 0.15s, transform 0.1s;
+    }
+
+    .search-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .search-btn:active {
+      transform: scale(0.98);
+    }
+
+    .recent-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .chip:hover {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    /* Main 2-Column Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Player Column */
+    .player-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      position: sticky;
+      top: 80px;
+    }
+
+    .video-shell {
+      position: relative;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Match Timeline Bar */
+    .timeline-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .timeline-track {
+      position: relative;
+      height: 14px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .timeline-progress {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: rgba(99, 102, 241, 0.35);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      cursor: pointer;
+      transition: transform 0.15s;
+      z-index: 2;
+    }
+
+    .timeline-marker:hover {
+      transform: translate(-50%, -50%) scale(1.45);
+      z-index: 4;
+    }
+
+    .timeline-marker.visual {
+      background: var(--visual);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+    }
+
+    .timeline-marker.audio {
+      background: var(--audio);
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+    }
+
+    .timeline-marker.fused {
+      background: var(--fused);
+      box-shadow: 0 0 10px rgba(129, 140, 248, 0.9);
+    }
+
+    /* Player Footer Controls */
+    .player-footer {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .now-playing {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 65%;
+    }
+
+    .quick-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .time-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--cyan);
+      margin-left: 4px;
+    }
+
+    /* Results Column */
+    .results-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .telemetry-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .results-count {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .latency-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .latency-badge {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .telemetry-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hit-card {
+      display: flex;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .hit-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .hit-card.active {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      box-shadow: 0 0 0 1px var(--accent), 0 8px 20px rgba(99, 102, 241, 0.15);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 144px;
+      height: 82px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #07090e;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--audio);
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(15, 17, 23, 0.9));
+    }
+
+    .thumb-time {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      background: rgba(0, 0, 0, 0.82);
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .rank-tag {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background: rgba(9, 11, 16, 0.85);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hit-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hit-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .video-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badges {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge.visual {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--visual);
+    }
+
+    .badge.audio {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--audio);
+    }
+
+    .badge.fused {
+      background: rgba(129, 140, 248, 0.18);
+      color: var(--fused);
+    }
+
+    .scores-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .transcript {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .transcript mark {
+      background: rgba(99, 102, 241, 0.35);
+      color: #fff;
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+
+    /* Empty & Loading States */
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .skeleton {
+      height: 102px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+      border: 1px solid var(--border);
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 200% 0;
+      }
+
+      100% {
+        background-position: -200% 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-icon">⌘F</div>
+        <h1>Video Ctrl+F</h1>
+      </div>
+      <div class="stack-pills">
+        <span class="stack-pill">SigLIP 2</span>
+        <span class="stack-pill">Faster-Whisper</span>
+        <span class="stack-pill">BGE + BM25</span>
+        <span class="stack-pill">MiniLM Reranker</span>
+        <span class="stack-pill">Qdrant RRF</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="search-panel">
+      <form class="search-row" id="searchForm">
+        <div class="input-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" class="search-input" id="queryInput"
+            placeholder="Search a visual moment, spoken explanation, or both..." autocomplete="off" required />
+          <span class="kbd-hint">Ctrl K</span>
+        </div>
+
+        <div class="mode-group" id="modeGroup" role="group" aria-label="Search Mode">
+          <button type="button" class="mode-btn active" data-mode="hybrid">Hybrid</button>
+          <button type="button" class="mode-btn" data-mode="visual">Visual</button>
+          <button type="button" class="mode-btn" data-mode="audio">Audio</button>
+        </div>
+
+        <select class="select-control" id="videoFilter" aria-label="Filter by video">
+          <option value="">All Videos</option>
+        </select>
+
+        <select class="select-control" id="topKSelect" aria-label="Result count">
+          <option value="5">Top 5</option>
+          <option value="8" selected>Top 8</option>
+          <option value="12">Top 12</option>
+        </select>
+
+        <button type="submit" class="search-btn">Search</button>
+      </form>
+
+      <div class="recent-row" id="recentRow" style="display:none;"></div>
+    </section>
+
+    <section class="workspace">
+      <!-- Video Player Column -->
+      <div class="player-card">
+        <div class="video-shell">
+          <video id="videoPlayer" controls preload="metadata"></video>
+        </div>
+
+        <div class="timeline-box">
+          <div class="timeline-header">
+            <span id="timelineLabel">Matched moments on current video</span>
+            <span id="markerLegend">● Visual ● Audio ● Fused</span>
+          </div>
+          <div class="timeline-track" id="timelineTrack">
+            <div class="timeline-progress" id="timelineProgress"></div>
+          </div>
+        </div>
+
+        <div class="player-footer">
+          <div class="now-playing" id="nowPlayingLabel">Loading library...</div>
+          <div class="quick-controls">
+            <button type="button" class="ctrl-btn" id="skipBackBtn">-5s</button>
+            <button type="button" class="ctrl-btn" id="skipFwdBtn">+5s</button>
+            <button type="button" class="ctrl-btn" id="speedBtn">1x</button>
+            <span class="time-readout" id="currentTimeLabel">00:00 / 00:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Results Column -->
+      <div class="results-panel">
+        <div class="telemetry-bar">
+          <span class="results-count" id="resultsCount">Ready to search</span>
+          <div class="latency-group" id="latencyGroup"></div>
+        </div>
+
+        <div class="results-list" id="resultsList">
+          <div class="empty-state">
+            Type a natural-language query above and hit <strong>Enter</strong> to jump straight to the matching
+            timestamp.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const videoPlayer = document.getElementById("videoPlayer");
+    const videoFilter = document.getElementById("videoFilter");
+    const topKSelect = document.getElementById("topKSelect");
+    const queryInput = document.getElementById("queryInput");
+    const resultsList = document.getElementById("resultsList");
+    const resultsCount = document.getElementById("resultsCount");
+    const latencyGroup = document.getElementById("latencyGroup");
+    const nowPlayingLabel = document.getElementById("nowPlayingLabel");
+    const currentTimeLabel = document.getElementById("currentTimeLabel");
+    const timelineTrack = document.getElementById("timelineTrack");
+    const timelineProgress = document.getElementById("timelineProgress");
+    const timelineLabel = document.getElementById("timelineLabel");
+    const recentRow = document.getElementById("recentRow");
+    const speedBtn = document.getElementById("speedBtn");
+
+    let activeMode = "hybrid";
+    let currentVideoUrl = "";
+    let currentVideoId = "";
+    let lastResults = [];
+    let lastQuery = "";
+    const speeds = [1, 1.25, 1.5, 2];
+    let speedIdx = 0;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "00:00";
+      const s = Math.floor(sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function highlightTerms(text, query) {
+      const safe = escapeHtml(text);
+      const words = query
+        .split(/\s+/)
+        .map(w => w.replace(/[^a-zA-Z0-9]/g, ""))
+        .filter(w => w.length >= 3);
+      if (!words.length) return safe;
+      const pattern = new RegExp(`(${words.join("|")})`, "gi");
+      return safe.replace(pattern, "<mark>$1</mark>");
+    }
+
+    /* Recent Searches */
+    function getRecent() {
+      try { return JSON.parse(localStorage.getItem("vctrlf_recent") || "[]"); }
+      catch { return []; }
+    }
+
+    function saveRecent(q) {
+      const list = [q, ...getRecent().filter(item => item !== q)].slice(0, 5);
+      localStorage.setItem("vctrlf_recent", JSON.stringify(list));
+      renderRecent();
+    }
+
+    function renderRecent() {
+      const list = getRecent();
+      if (!list.length) {
+        recentRow.style.display = "none";
+        return;
+      }
+      recentRow.style.display = "flex";
+      recentRow.innerHTML = `<span>Recent:</span>` + list
+        .map(q => `<button type="button" class="chip">${escapeHtml(q)}</button>`)
+        .join("");
+      recentRow.querySelectorAll(".chip").forEach((btn, i) => {
+        btn.addEventListener("click", () => {
+          queryInput.value = list[i];
+          runSearch();
+        });
+      });
+    }
+
+    /* Timeline Markers */
+    function renderTimelineMarkers() {
+      timelineTrack.querySelectorAll(".timeline-marker").forEach(el => el.remove());
+      const duration = videoPlayer.duration;
+      const matching = lastResults.filter(h => h.video_id === currentVideoId);
+
+      if (!matching.length) {
+        timelineLabel.textContent = currentVideoId
+          ? `No active search pins on ${currentVideoId}`
+          : "Matched moments on current video";
+        return;
+      }
+
+      timelineLabel.textContent = `${matching.length} match pin${matching.length > 1 ? "s" : ""} on ${currentVideoId}`;
+      if (!isFinite(duration) || duration <= 0) return;
+
+      matching.forEach((hit, idx) => {
+        const pct = Math.min(99, Math.max(1, (hit.timestamp_sec / duration) * 100));
+        const pin = document.createElement("div");
+        const isFused = hit.matched_modalities.length > 1;
+        const kind = isFused ? "fused" : (hit.matched_modalities[0] || "visual");
+        pin.className = `timeline-marker ${kind}`;
+        pin.style.left = `${pct}%`;
+        pin.title = `${formatTime(hit.timestamp_sec)} (${kind.toUpperCase()})`;
+        pin.addEventListener("click", (e) => {
+          e.stopPropagation();
+          videoPlayer.currentTime = hit.timestamp_sec;
+          videoPlayer.play();
+        });
+        timelineTrack.appendChild(pin);
+      });
+    }
+
+    timelineTrack.addEventListener("click", (e) => {
+      if (!isFinite(videoPlayer.duration) || videoPlayer.duration <= 0) return;
+      const rect = timelineTrack.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      videoPlayer.currentTime = ratio * videoPlayer.duration;
+    });
+
+    /* Player Events */
+    videoPlayer.addEventListener("timeupdate", () => {
+      const cur = videoPlayer.currentTime || 0;
+      const dur = videoPlayer.duration || 0;
+      currentTimeLabel.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+      if (dur > 0) {
+        timelineProgress.style.width = `${(cur / dur) * 100}%`;
+      }
+    });
+
+    videoPlayer.addEventListener("loadedmetadata", () => {
+      currentTimeLabel.textContent = `${formatTime(videoPlayer.currentTime)} / ${formatTime(videoPlayer.duration)}`;
+      renderTimelineMarkers();
+    });
+
+    document.getElementById("skipBackBtn").addEventListener("click", () => {
+      videoPlayer.currentTime = Math.max(0, videoPlayer.currentTime - 5);
+    });
+
+    document.getElementById("skipFwdBtn").addEventListener("click", () => {
+      videoPlayer.currentTime = Math.min(videoPlayer.duration || 0, videoPlayer.currentTime + 5);
+    });
+
+    speedBtn.addEventListener("click", () => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      videoPlayer.playbackRate = speeds[speedIdx];
+      speedBtn.textContent = `${speeds[speedIdx]}x`;
+    });
+
+    function jumpTo(videoUrl, videoId, timestampSec, cardEl) {
+      document.querySelectorAll(".hit-card").forEach(el => el.classList.remove("active"));
+      if (cardEl) cardEl.classList.add("active");
+
+      currentVideoId = videoId;
+      nowPlayingLabel.textContent = `${videoId} · jumped to ${formatTime(timestampSec)}`;
+
+      if (currentVideoUrl !== videoUrl) {
+        currentVideoUrl = videoUrl;
+        videoPlayer.src = videoUrl;
+        videoPlayer.addEventListener("loadedmetadata", function onMeta() {
+          videoPlayer.currentTime = timestampSec;
+          videoPlayer.play();
+          renderTimelineMarkers();
+          videoPlayer.removeEventListener("loadedmetadata", onMeta);
+        });
+      } else {
+        videoPlayer.currentTime = timestampSec;
+        videoPlayer.play();
+        renderTimelineMarkers();
+      }
+    }
+
+    /* Mode Segmented Controls */
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeMode = btn.dataset.mode;
+        if (queryInput.value.trim()) runSearch();
+      });
+    });
+
+    videoFilter.addEventListener("change", () => {
+      if (queryInput.value.trim()) runSearch();
+    });
+
+    topKSelect.addEventListener("change", () => {
+      if (queryInput.value.trim()) runSearch();
+    });
+
+    /* Keyboard Shortcuts (Ctrl+K or /) */
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        queryInput.focus();
+        queryInput.select();
+      } else if (e.key === "/" && document.activeElement !== queryInput) {
+        e.preventDefault();
+        queryInput.focus();
+      }
+    });
+
+    /* Load Video Library */
+    async function loadVideos() {
+      try {
+        const res = await fetch("/api/videos");
+        const data = await res.json();
+        if (!data.videos || !data.videos.length) {
+          nowPlayingLabel.textContent = "No .mp4 videos found in data/videos/";
+          return;
+        }
+        data.videos.forEach((v, idx) => {
+          const opt = document.createElement("option");
+          opt.value = v.video_id;
+          opt.textContent = v.video_file;
+          videoFilter.appendChild(opt);
+          if (idx === 0) {
+            currentVideoUrl = v.url;
+            currentVideoId = v.video_id;
+            videoPlayer.src = v.url;
+            nowPlayingLabel.textContent = `Loaded: ${v.video_file} (${data.videos.length} indexed)`;
+          }
+        });
+      } catch (err) {
+        nowPlayingLabel.textContent = "Could not load /api/videos";
+      }
+    }
+
+    /* Render Telemetry */
+    function renderTelemetry(data) {
+      const totalMs = data.latency_ms ?? data.total_ms ?? data.timings?.total_ms;
+      const t = data.latency_breakdown || data.timings || data;
+      let html = "";
+      if (totalMs !== undefined) {
+        html += `<span class="latency-badge">${Number(totalMs).toFixed(1)} ms</span>`;
+      }
+      if (t.vis_embed_ms !== undefined && t.vis_embed_ms > 0) {
+        html += `<span class="telemetry-pill">vis ${(t.vis_embed_ms + (t.vis_search_ms || 0)).toFixed(1)}ms</span>`;
+      }
+      if (t.aud_embed_ms !== undefined && t.aud_embed_ms > 0) {
+        html += `<span class="telemetry-pill">aud ${(t.aud_embed_ms + (t.aud_search_ms || 0)).toFixed(1)}ms</span>`;
+      }
+      if (t.rrf_ms !== undefined) {
+        html += `<span class="telemetry-pill">rrf ${Number(t.rrf_ms).toFixed(2)}ms</span>`;
+      }
+      latencyGroup.innerHTML = html;
+    }
+
+    /* Execute Search */
+    async function runSearch() {
+      const q = queryInput.value.trim();
+      if (!q) return;
+
+      lastQuery = q;
+      saveRecent(q);
+
+      const params = new URLSearchParams({
+        q,
+        mode: activeMode,
+        top_k: topKSelect.value
+      });
+      if (videoFilter.value) params.set("video_id", videoFilter.value);
+
+      resultsCount.textContent = "Searching...";
+      resultsList.innerHTML = `<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>`;
+
+      try {
+        const res = await fetch(`/api/search?${params.toString()}`);
+        const data = await res.json();
+        lastResults = data.results || [];
+
+        resultsCount.textContent = `${lastResults.length} match${lastResults.length === 1 ? "" : "es"} · ${(data.mode || activeMode).toUpperCase()}`;
+        renderTelemetry(data);
+        renderTimelineMarkers();
+
+        resultsList.innerHTML = "";
+        if (!lastResults.length) {
+          resultsList.innerHTML = `<div class="empty-state">No matching moments found for "<strong>${escapeHtml(q)}</strong>".</div>`;
+          return;
+        }
+
+        lastResults.forEach((hit, idx) => {
+          const card = document.createElement("div");
+          card.className = "hit-card";
+
+          const isFused = hit.matched_modalities && hit.matched_modalities.length > 1;
+          const thumbHtml = hit.thumbnail_url
+            ? `<img src="${hit.thumbnail_url}" alt="Keyframe at ${formatTime(hit.timestamp_sec)}" loading="lazy" />`
+            : `<div class="thumb-fallback"><span>AUDIO</span><span>MATCH</span></div>`;
+
+          const badgesHtml = isFused
+            ? `<span class="badge fused">Visual + Audio</span>`
+            : (hit.matched_modalities || []).map(m => `<span class="badge ${m}">${m}</span>`).join("");
+
+          const scores = [`RRF ${Number(hit.rrf_score).toFixed(4)}`];
+          if (hit.visual_score != null) scores.push(`vis ${Number(hit.visual_score).toFixed(3)}`);
+          if (hit.audio_score != null) scores.push(`aud ${Number(hit.audio_score).toFixed(3)}`);
+
+          const transcriptHtml = hit.transcript
+            ? `<div class="transcript">"${highlightTerms(hit.transcript, q)}"</div>`
+            : "";
+
+          card.innerHTML = `
+            <div class="thumb-wrap">
+              ${thumbHtml}
+              <span class="rank-tag">#${idx + 1}</span>
+              <span class="thumb-time">${formatTime(hit.timestamp_sec)}</span>
+            </div>
+            <div class="hit-body">
+              <div>
+                <div class="hit-top">
+                  <span class="video-title" title="${escapeHtml(hit.video_id)}">${escapeHtml(hit.video_id)}</span>
+                  <div class="badges">${badgesHtml}</div>
+                </div>
+                <div class="scores-row">${scores.map(s => `<span>${s}</span>`).join("<span>·</span>")}</div>
+              </div>
+              ${transcriptHtml}
+            </div>
+          `;
+
+          card.addEventListener("click", () => jumpTo(hit.video_url, hit.video_id, hit.timestamp_sec, card));
+          resultsList.appendChild(card);
+        });
+      } catch (err) {
+        resultsCount.textContent = "Search failed";
+        resultsList.innerHTML = `<div class="empty-state">Error reaching <code>/api/search</code>. Make sure Uvicorn is running.</div>`;
+      }
+    }
+
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      runSearch();
+    });
+
+    renderRecent();
+    loadVideos();
+  </script>
+</body>
+
+</html>
