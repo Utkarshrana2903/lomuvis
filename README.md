@@ -55,7 +55,7 @@ Evaluated on **50 videos (133.4 minutes total; 1,750 keyframes + 615 audio chunk
 
 ```bash
 # 1. Clone & set up environment
-git clone [https://github.com/](https://github.com/)https://github.com/Utkarshrana2903/video-ctrl-f.git
+git clone https://github.com/Utkarshrana2903/video-ctrl-f.git
 cd video-ctrl-f
 python -m venv .venv
 .venv\Scripts\activate   # Windows
