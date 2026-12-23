@@ -21,7 +21,7 @@ async def lifespan(app: FastAPI):
         retriever.close()
 
 
-app = FastAPI(title="Video Ctrl+F — Multimodal Search Engine", lifespan=lifespan)
+app = FastAPI(title="Lomuvis — Local Multimodal Search Engine", lifespan=lifespan)
 
 # Serve local videos (supports HTML5 seeking) and keyframe thumbnails
 app.mount("/videos", StaticFiles(directory=str(VIDEOS_DIR)), name="videos")
